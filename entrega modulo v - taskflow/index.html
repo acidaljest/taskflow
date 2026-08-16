@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TaskFlow - Gestor de tareas en JavaScript">
+  <title>TaskFlow | Gestor de tareas</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="container hero__content">
+      <div>
+        <span class="eyebrow">Proyecto Módulo 4</span>
+        <h1>TaskFlow</h1>
+        <p>Organiza tus tareas, controla tus fechas límite y mantén todo bajo control.</p>
+      </div>
+      <div class="hero__stats" aria-label="Resumen de tareas">
+        <div class="stat">
+          <strong id="totalTasks">0</strong>
+          <span>Total</span>
+        </div>
+        <div class="stat">
+          <strong id="pendingTasks">0</strong>
+          <span>Pendientes</span>
+        </div>
+        <div class="stat">
+          <strong id="completedTasks">0</strong>
+          <span>Completadas</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main">
+    <section class="panel">
+      <div class="section-heading">
+        <div>
+          <span class="section-label">Nueva tarea</span>
+          <h2>¿Qué necesitas hacer?</h2>
+        </div>
+        <button id="loadApiBtn" class="button button--secondary" type="button">
+          Cargar tareas API
+        </button>
+      </div>
+
+      <form id="taskForm" class="task-form">
+        <input type="hidden" id="taskId">
+
+        <div class="field field--wide">
+          <label for="description">Descripción</label>
+          <input
+            id="description"
+            name="description"
+            type="text"
+            maxlength="100"
+            placeholder="Ej.: Preparar presentación del proyecto"
+            autocomplete="off"
+            required
+          >
+          <small id="charCounter">0/100</small>
+        </div>
+
+        <div class="field">
+          <label for="deadline">Fecha límite</label>
+          <input id="deadline" name="deadline" type="datetime-local" required>
+        </div>
+
+        <div class="form-actions">
+          <button id="submitBtn" class="button button--primary" type="submit">
+            Agregar tarea
+          </button>
+          <button id="cancelEditBtn" class="button button--ghost" type="button" hidden>
+            Cancelar edición
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div>
+          <span class="section-label">Mis tareas</span>
+          <h2>Lista de tareas</h2>
+        </div>
+        <select id="filterStatus" class="filter" aria-label="Filtrar tareas">
+          <option value="all">Todas</option>
+          <option value="pending">Pendientes</option>
+          <option value="completed">Completadas</option>
+        </select>
+      </div>
+
+      <div id="loading" class="loading" hidden>Cargando...</div>
+      <div id="taskList" class="task-list" aria-live="polite"></div>
+
+      <div id="emptyState" class="empty-state">
+        <h3>No hay tareas para mostrar</h3>
+        <p>Agrega una nueva tarea o carga datos de ejemplo desde la API.</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="notification" class="notification" role="status" aria-live="polite"></div>
+
+  <footer class="footer">
+    <p>TaskFlow · JavaScript ES6+ · POO · DOM · Async · Fetch · localStorage</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
